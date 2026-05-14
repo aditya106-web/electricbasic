@@ -1,0 +1,124 @@
+:root {
+    --navy: #001f3f;
+    --yellow: #ffcc00;
+    --white: #ffffff;
+    --gray: #f4f4f4;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--navy);
+    color: var(--white);
+    margin: 0;
+}
+
+.hidden { display: none; }
+
+/* Login Styles */
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: var(--navy);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.login-box {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 15px;
+    border: 2px solid var(--yellow);
+    text-align: center;
+    width: 300px;
+}
+
+.bolt-icon { font-size: 50px; color: var(--yellow); margin-bottom: 10px; }
+h1 { margin: 0; color: var(--yellow); letter-spacing: 2px; }
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: none;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: var(--yellow);
+    color: var(--navy);
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* Dashboard Styles */
+nav {
+    background: #00152b;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--yellow);
+}
+
+.nav-brand { display: flex; align-items: center; color: var(--yellow); }
+.bolt-small { font-size: 24px; margin-right: 10px; }
+
+.container { padding: 20px; max-width: 1200px; margin: auto; }
+
+.panel {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.data-display {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--white);
+    color: #333;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 8px solid var(--yellow);
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.card h4 { color: var(--navy); margin-top: 10px; }
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 200;
+    padding-top: 100px;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.9);
+}
+.modal-content {
+    margin: auto; display: block; width: 80%; max-width: 700px;
+}

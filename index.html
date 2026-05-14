@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EBOL - Electric Basic Layout</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Login Section -->
+    <div id="login-screen" class="overlay">
+        <div class="login-box">
+            <div class="logo-container">
+                <div class="bolt-icon">⚡</div>
+                <h1>EBOL</h1>
+                <small>Electric Basic Layout</small>
+            </div>
+            <input type="text" id="userid" placeholder="ID Pegawai">
+            <input type="password" id="password" placeholder="Password">
+            <button onclick="login()">Masuk</button>
+            <p id="login-error" class="error"></p>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="main-app" class="hidden">
+        <nav>
+            <div class="nav-brand">
+                <span class="bolt-small">⚡</span>
+                <div>
+                    <strong>EBOL</strong><br>
+                    <small>Electric Basic Layout</small>
+                </div>
+            </div>
+            <button onclick="logout()" class="logout-btn">Logout</button>
+        </nav>
+
+        <div class="container">
+            <!-- Form Input -->
+            <section class="panel">
+                <h3>Tambah Data Pemasangan</h3>
+                <div class="form-grid">
+                    <input type="text" id="itemName" placeholder="Nama Barang">
+                    <select id="category">
+                        <option value="Electric">Electric</option>
+                        <option value="Avionic">Avionic</option>
+                    </select>
+                    <select id="aircraft">
+                        <option value="CN235">CN235</option>
+                        <option value="NC212">NC212</option>
+                    </select>
+                    <input type="text" id="frameLoc" placeholder="Frame Location">
+                    <input type="text" id="stringerLoc" placeholder="Stringer Location">
+                    <input type="text" id="refDrawing" placeholder="Referensi Gambar Drawing">
+                    <div class="file-input">
+                        <label>Upload Foto:</label>
+                        <input type="file" id="imageUpload" accept="image/*">
+                    </div>
+                    <button onclick="saveData()">Simpan ke Cloud Folder</button>
+                </div>
+            </section>
+
+            <!-- Filter Section -->
+            <section class="filter-panel">
+                <h3>Pencarian & Filter</h3>
+                <div class="filter-grid">
+                    <input type="text" id="searchBar" placeholder="Cari nama atau lokasi..." onkeyup="filterData()">
+                    <select id="filterType" onchange="filterData()">
+                        <option value="All">Semua Pesawat</option>
+                        <option value="CN235">CN235</option>
+                        <option value="NC212">NC212</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Display Data -->
+            <div id="storage-container" class="data-display">
+                <!-- Data items injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Preview Image -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="imgFull">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
